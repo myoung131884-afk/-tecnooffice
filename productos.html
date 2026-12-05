@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos | DISTRIMAX</title>
+  <meta name="description" content="DISTRIMAX: catálogo de audio, almacenamiento, accesorios, computadoras y oficina en Panamá.">
+  <link rel="icon" href="imagenes/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="productos">
+  <div class="franja">Envíos en Ciudad de Panamá · Precios en balboas (B/.) · Proyecto académico, compras simuladas</div>
+
+  <!-- ENCABEZADO -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html" aria-label="DISTRIMAX, ir al inicio"><img src="imagenes/logo.png" alt="DISTRIMAX"></a>
+      <form class="buscador" id="form-buscar" role="search">
+        <select id="buscar-cat" aria-label="Filtrar por categoría"></select>
+        <input type="search" id="buscar-texto" placeholder="Buscar productos" aria-label="Buscar productos">
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="contacto-cab">Contáctanos: <strong>+507 257 7887</strong><br>Email: ventas@distrimax.test</div>
+    </div>
+  </header>
+
+  <!-- MENÚ DE NAVEGACIÓN -->
+  <nav class="nav" aria-label="Principal">
+    <div class="contenedor">
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+      <ul id="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html" class="activo" aria-current="page">Productos</a></li>
+        <li><a href="index.html#ofertas">Ofertas</a></li>
+        <li><a href="contacto.html">Contacto y compra</a></li>
+      </ul>
+      <div class="acciones-nav">
+        <a class="btn-icono-nav" href="productos.html" aria-label="Favoritos">
+          <span class="corazon-svg" aria-hidden="true">♡</span>
+          <span>Favoritos</span>
+          <span id="contador-fav" class="badge-nav">0</span>
+        </a>
+        <a class="btn-carrito" href="carrito.html">
+          <img src="imagenes/carrito.gif" alt="" class="gif-btn-carrito">
+          <span>Carrito</span>
+          <span id="contador" class="badge-nav">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CATÁLOGO -->
+  <main class="contenedor">
+    <section class="seccion" aria-labelledby="t-prod">
+      <div class="seccion-titulo">
+        <h2 id="t-prod">Catálogo de productos</h2>
+        <span id="total-resultados" aria-live="polite"></span>
+      </div>
+      <div class="filtros">
+        <div id="chips" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+        <select id="ordenar" class="ordenar" aria-label="Ordenar productos">
+          <option value="">Ordenar por</option>
+          <option value="menor">Precio: menor a mayor</option>
+          <option value="mayor">Precio: mayor a menor</option>
+        </select>
+      </div>
+      <div class="rejilla" id="rejilla-productos"></div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <div class="suscripcion"><div class="contenedor">
+      <p><strong>Suscríbete al boletín y recibe ofertas.</strong></p>
+      <form id="form-boletin"><input type="email" required placeholder="Ingresa tu correo electrónico" aria-label="Correo para el boletín"><button class="btn" type="submit">Suscribirme</button></form>
+    </div></div>
+    <div class="contenedor pie-grid">
+      <div>
+        <img src="imagenes/logo.png" alt="DISTRIMAX" style="height: 80px; width: auto; margin-bottom: .6rem;">
+        <p style="color:var(--muted)">Para tu oficina, tu escuela y tu hogar: todo en un solo lugar.</p>
+      </div>
+      <div><h3>Categorías</h3><ul>
+        <li><a href="productos.html?cat=audio">Audio</a></li>
+        <li><a href="productos.html?cat=almacenamiento">Almacenamiento</a></li>
+        <li><a href="productos.html?cat=accesorios">Accesorios</a></li>
+        <li><a href="productos.html?cat=computadoras">Computadoras</a></li>
+        <li><a href="productos.html?cat=oficina">Oficina</a></li></ul></div>
+      <div><h3>Ayuda y compras</h3><ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="carrito.html">Carrito</a></li>
+        <li><a href="contacto.html">Finalizar compra</a></li></ul></div>
+      <div><h3>Contacto</h3><ul>
+        <li>Arraiján, Panamá Oeste, Panamá</li>
+        <li>+507 257 7887</li>
+        <li>ventas@distrimax.test</li></ul></div>
+    </div>
+    <p class="derechos">DISTRIMAX © 2026. Proyecto académico</p>
+    <p class="derechos">Norma Caballero y Marlen Young</p>
+    <p class="derechos">Universidad de Panamá.</p>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <div class="pista-whatsapp" aria-hidden="false">
+    <a href="https://wa.me/5072562530?text=Hola%20DISTRIMAX%2C%20quisiera%20consultar%20sobre%20sus%20productos."
+       target="_blank" rel="noopener noreferrer" class="btn-whatsapp-flotante" id="btn-whatsapp" aria-label="Consultar por WhatsApp">
+      <span class="wa-badge" id="wa-contador">0</span>
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.83 3.03 16.01c0 2.29.6 4.53 1.74 6.5L3 29l6.67-1.75a12.95 12.95 0 0 0 6.37 1.63h.01c7.18 0 13.01-5.83 13.01-13.01S23.22 3 16.04 3zm7.6 18.59c-.32.9-1.86 1.72-2.56 1.83-.65.1-1.48.14-2.39-.15-.55-.18-1.26-.41-2.17-.8-3.82-1.65-6.31-5.48-6.5-5.74-.19-.26-1.55-2.06-1.55-3.93s.98-2.79 1.33-3.17c.35-.38.76-.47 1.01-.47.25 0 .5 0 .72.01.23.01.54-.09.85.65.32.77 1.08 2.64 1.18 2.83.1.19.16.41.03.67-.13.26-.19.42-.39.65-.19.23-.41.51-.58.68-.19.19-.4.4-.17.79.23.38 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.75 3.16 1.95.39.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.51-.32.86-.19.35.13 2.22 1.05 2.6 1.24.39.19.65.29.74.45.1.16.1.93-.22 1.83z"/>
+      </svg>
+    </a>
+  </div>
+
+  <div id="aviso" role="status" aria-live="polite"></div>
+  <script src="js/funciones.js"></script>
+</body>
+</html>

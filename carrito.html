@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito | DISTRIMAX</title>
+  <link rel="icon" href="imagenes/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="carrito">
+  <div class="franja">Envíos en Ciudad de Panamá · Precios en balboas (B/.) · Proyecto académico, compras simuladas</div>
+
+  <!-- ENCABEZADO -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html" aria-label="DISTRIMAX, ir al inicio">
+        <img src="imagenes/logo.png" alt="DISTRIMAX">
+      </a>
+      <form class="buscador" id="form-buscar" role="search">
+        <select id="buscar-cat" aria-label="Filtrar por categoría"></select>
+        <input type="search" id="buscar-texto" placeholder="Buscar productos" aria-label="Buscar productos">
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="contacto-cab">Contáctanos: <strong>+507 256 2530</strong><br>Email: ventas@distrimax.test</div>
+    </div>
+  </header>
+
+  <!-- MENÚ DE NAVEGACIÓN -->
+  <nav class="nav" aria-label="Principal">
+    <div class="contenedor">
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+      <ul id="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="index.html#ofertas">Ofertas</a></li>
+        <li><a href="contacto.html">Contacto y compra</a></li>
+      </ul>
+      <a class="btn-carrito activo" href="carrito.html">🛒 Carrito <span id="contador">0</span></a>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+    <div class="seccion-titulo" style="margin-top:1.6rem">
+      <h2 style="color:var(--teal);font-size:1.7rem">Tu carrito de compras</h2>
+    </div>
+
+    <!-- ESTADO DE CARRITO VACÍO CON GIF -->
+    <div id="carrito-vacio" class="vacio" hidden>
+      <img src="imagenes/carrito.gif" alt="Carrito de compras animado" class="gif-carrito" style="width:120px;height:auto;margin:0 auto .8rem;">
+      <p>Tu carrito está vacío por ahora.</p>
+      <a href="productos.html" class="btn" style="margin-top:.8rem;">Explorar productos</a>
+    </div>
+
+    <!-- ESTADO DE CARRITO CON PRODUCTOS -->
+    <div id="carrito-lleno" class="carrito-grid">
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+              <th><span class="sr">Quitar</span></th>
+            </tr>
+          </thead>
+          <tbody id="carrito-cuerpo"></tbody>
+        </table>
+      </div>
+      <aside class="resumen" aria-label="Resumen del pedido">
+        <h2>Resumen del pedido</h2>
+        <div class="fila"><span>Subtotal</span><span id="r-subtotal">B/. 0.00</span></div>
+        <div class="fila"><span>ITBMS (7 %)</span><span id="r-itbms">B/. 0.00</span></div>
+        <div class="fila total"><span>Total</span><span id="r-total">B/. 0.00</span></div>
+        <a class="btn btn-block" href="contacto.html">Continuar con la compra</a>
+        <a class="btn btn-claro btn-block" href="productos.html" style="margin-top:.6rem">Seguir comprando</a>
+        <button type="button" class="eliminar" id="vaciar" style="margin-top:.8rem">Vaciar carrito</button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <div class="suscripcion"><div class="contenedor">
+      <p><strong>Suscríbete al boletín y recibe ofertas.</strong></p>
+      <form id="form-boletin"><input type="email" required placeholder="Ingresa tu correo electrónico" aria-label="Correo para el boletín"><button class="btn" type="submit">Suscribirme</button></form>
+    </div></div>
+    <div class="contenedor pie-grid">
+      <div>
+        <img src="imagenes/logo.png" alt="DISTRIMAX" style="height: 80px; width: auto; margin-bottom: .6rem;">
+        <p style="color:var(--muted)">Para tu oficina, tu estudio y tus equipos: todo en un solo lugar.</p>
+      </div>
+      <div><h3>Categorías</h3><ul>
+        <li><a href="productos.html?cat=audio">Audio</a></li>
+        <li><a href="productos.html?cat=almacenamiento">Almacenamiento</a></li>
+        <li><a href="productos.html?cat=accesorios">Accesorios</a></li>
+        <li><a href="productos.html?cat=computadoras">Computadoras</a></li>
+        <li><a href="productos.html?cat=oficina">Oficina</a></li></ul></div>
+      <div><h3>Ayuda y compras</h3><ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="carrito.html">Carrito</a></li>
+        <li><a href="contacto.html">Finalizar compra</a></li></ul></div>
+      <div><h3>Contacto</h3><ul>
+        <li>Arraiján, Panamá Oeste, Panamá</li>
+        <li>+507 256 2530</li>
+        <li>ventas@distrimax.test</li></ul></div>
+    </div>
+    <p class="derechos">DISTRIMAX © 2026. Proyecto académico</p>
+    <p class="derechos">Norma Caballero y Marlen Young</p>
+    <p class="derechos">Universidad de Panamá.</p>
+  </footer>
+
+  <div id="aviso" role="status" aria-live="polite"></div>
+  <script src="js/funciones.js"></script>
+</body>
+</html>

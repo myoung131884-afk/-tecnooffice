@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto y compra | DISTRIMAX</title>
+  <meta name="description" content="DISTRIMAX: finaliza tu compra simulada o contáctanos en Panamá.">
+  <link rel="icon" href="imagenes/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="contacto">
+  <div class="franja">Envíos en Ciudad de Panamá · Precios en balboas (B/.) · Proyecto académico, compras simuladas</div>
+
+  <!-- ENCABEZADO -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html" aria-label="DISTRIMAX, ir al inicio">
+        <img src="imagenes/logo.png" alt="DISTRIMAX">
+      </a>
+      <form class="buscador" id="form-buscar" role="search">
+        <select id="buscar-cat" aria-label="Filtrar por categoría"></select>
+        <input type="search" id="buscar-texto" placeholder="Buscar productos" aria-label="Buscar productos">
+        <button type="submit">Buscar</button>
+      </form>
+      <div class="contacto-cab">Contáctanos: <strong>+507 257-7887</strong><br>Email: ventas@distrimax.test</div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="nav" aria-label="Principal">
+    <div class="contenedor">
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+      <ul id="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="index.html#ofertas">Ofertas</a></li>
+        <li><a href="contacto.html" class="activo" aria-current="page">Contacto y compra</a></li>
+      </ul>
+      <a class="btn-carrito" href="carrito.html">
+        <img src="imagenes/carrito.gif" alt="" class="gif-btn-carrito">
+        <span>Carrito</span>
+        <span id="contador">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenedor seccion">
+    <div class="seccion-titulo">
+      <h1>Contacto y finalizar compra</h1>
+      <a href="carrito.html">← Volver al carrito</a>
+    </div>
+
+    <div class="carrito-grid">
+      <form id="form-compra" class="panel-form" novalidate>
+        <h2>Datos del cliente</h2>
+        <div class="campos">
+          <div class="campo ancho">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" data-valida required placeholder="Tu nombre y apellido">
+            <small class="error"></small>
+          </div>
+          <div class="campo">
+            <label for="cedula">Cédula o RUC</label>
+            <input id="cedula" name="cedula" type="text" data-valida required placeholder="Ej. 8-123-456">
+            <small class="error"></small>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" data-valida required placeholder="correo@ejemplo.com">
+            <small class="error"></small>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" data-valida required placeholder="Ej. 6000-0000">
+            <small class="error"></small>
+          </div>
+          <div class="campo ancho">
+            <label for="direccion">Dirección de entrega</label>
+            <input id="direccion" name="direccion" type="text" data-valida required placeholder="Provincia, distrito, corregimiento y referencia">
+            <small class="error"></small>
+          </div>
+        </div>
+
+        <h2 style="margin-top:1.4rem;">Tipo de entrega</h2>
+        <div class="opciones">
+          <label><input type="radio" name="entrega" value="retiro" checked> Retiro en tienda (B/. 0.00)</label>
+          <label><input type="radio" name="entrega" value="panama"> Entrega en Ciudad de Panamá (B/. 3.50)</label>
+          <label><input type="radio" name="entrega" value="interior"> Entrega al interior (B/. 6.00)</label>
+        </div>
+
+        <h2 style="margin-top:1.4rem;">Método de pago (simulado)</h2>
+        <div class="opciones">
+          <label><input type="radio" name="pago" value="tarjeta" checked> Tarjeta (simulado)</label>
+          <label><input type="radio" name="pago" value="yappy"> Yappy (simulado)</label>
+          <label><input type="radio" name="pago" value="transferencia"> Transferencia (simulado)</label>
+          <label><input type="radio" name="pago" value="efectivo"> Efectivo contra entrega</label>
+        </div>
+
+        <button type="submit" class="btn btn-block" style="margin-top:1.4rem;">Confirmar pedido</button>
+      </form>
+
+      <aside class="resumen">
+        <h2>Resumen del pedido</h2>
+        <ul id="mini-lista" class="mini-lista"></ul>
+        <div class="fila"><span>Subtotal</span><span id="c-subtotal">B/. 0.00</span></div>
+        <div class="fila"><span>ITBMS (7 %)</span><span id="c-itbms">B/. 0.00</span></div>
+        <div class="fila"><span>Entrega</span><span id="c-envio">B/. 0.00</span></div>
+        <div class="fila total"><span>Total</span><span id="c-total">B/. 0.00</span></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MODAL DE CONFIRMACIÓN DE PEDIDO -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caja">
+      <div class="check" style="margin-inline:auto;">✓</div>
+      <h2 id="modal-titulo" style="text-align:center;">¡Pedido confirmado!</h2>
+      <div id="modal-detalle"></div>
+      <div style="text-align:center;margin-top:1.2rem;">
+        <button type="button" id="cerrar-modal" class="btn">Volver al inicio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <div class="suscripcion"><div class="contenedor">
+      <p><strong>Suscríbete al boletín y recibe ofertas.</strong></p>
+      <form id="form-boletin"><input type="email" required placeholder="Ingresa tu correo electrónico" aria-label="Correo para el boletín"><button class="btn" type="submit">Suscribirme</button></form>
+    </div></div>
+    <div class="contenedor pie-grid">
+      <div>
+        <img src="imagenes/logo.png" alt="DISTRIMAX" style="height: 80px; width: auto; margin-bottom: .6rem;">
+        <p style="color:var(--muted)">Para tu oficina, tu estudio y tus equipos: todo en un solo lugar.</p>
+      </div>
+      <div><h3>Categorías</h3><ul>
+        <li><a href="productos.html?cat=audio">Audio</a></li>
+        <li><a href="productos.html?cat=almacenamiento">Almacenamiento</a></li>
+        <li><a href="productos.html?cat=accesorios">Accesorios</a></li>
+        <li><a href="productos.html?cat=computadoras">Computadoras</a></li>
+        <li><a href="productos.html?cat=oficina">Oficina</a></li></ul></div>
+      <div><h3>Ayuda y compras</h3><ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="carrito.html">Carrito</a></li>
+        <li><a href="contacto.html">Finalizar compra</a></li></ul></div>
+      <div><h3>Contacto</h3><ul>
+        <li>Arraiján, Panamá Oeste, Panamá</li>
+        <li>+507 257 7887</li>
+        <li>ventas@distrimax.test</li></ul></div>
+    </div>
+    <p class="derechos">DISTRIMAX © 2026. Proyecto académico</p>
+    <p class="derechos">Norma Caballero y Marlen Young</p>
+    <p class="derechos">Universidad de Panamá.</p>
+  </footer>
+
+  <div id="aviso" role="status" aria-live="polite"></div>
+  <script src="js/funciones.js"></script>
+</body>
+</html>
