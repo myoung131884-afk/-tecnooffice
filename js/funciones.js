@@ -505,16 +505,29 @@ function actualizarContador() {
   actualizarWhatsApp();
 }
 function actualizarResumenCarrito(t) {
-  const subEl = $("#resumen-subtotal, #subtotal, [data-resumen='subtotal']");
-  const itbEl = $("#resumen-itbms, #itbms, [data-resumen='itbms']");
-  const envEl = $("#resumen-envio, #envio, [data-resumen='envio']");
-  const totEl = $("#resumen-total, #total, [data-resumen='total']");
+  let subEl = $("#resumen-subtotal, #subtotal, #sub-total, #carrito-subtotal, [data-resumen='subtotal']");
+  let itbEl = $("#resumen-itbms, #itbms, #impuesto, #carrito-itbms, [data-resumen='itbms']");
+  let envEl = $("#resumen-envio, #envio, #carrito-envio, [data-resumen='envio']");
+  let totEl = $("#resumen-total, #total, #total-pagar, #carrito-total, [data-resumen='total']");
+
+  if (!subEl || !itbEl || !totEl) {
+    $$("aside div, aside p, aside li, .resumen div, .resumen p, .resumen tr, section div, section p").forEach(fila => {
+      if (fila.children.length !== 2) return;
+      const etiqueta = sinTildes(fila.children[0].textContent);
+      const valorEl = fila.children[1];
+      if (!subEl && etiqueta.includes("subtotal")) subEl = valorEl;
+      if (!itbEl && (etiqueta.includes("itbms") || etiqueta.includes("impuesto"))) itbEl = valorEl;
+      if (!envEl && (etiqueta.includes("envio") || etiqueta.includes("entrega"))) envEl = valorEl;
+      if (!totEl && etiqueta.startsWith("total")) totEl = valorEl;
+    });
+  }
 
   if (subEl) subEl.textContent = dinero(t.subtotal);
   if (itbEl) itbEl.textContent = dinero(t.itbms);
   if (envEl) envEl.textContent = dinero(t.envio);
   if (totEl) totEl.textContent = dinero(t.total);
 }
+
 function pintarCarrito() {
   const t = totales(obtenerCostoEnvio());
   actualizarResumenCarrito(t);
@@ -1174,7 +1187,6 @@ function resolverContenedorProductos() {
   }
   return creada;
 }
-
 function aplicarFiltrosEnCatalogo(qOverride = null) {
   if (!esVistaProductos()) return;
 
@@ -1182,6 +1194,7 @@ function aplicarFiltrosEnCatalogo(qOverride = null) {
   if (!contenedor) return;
 
   const params = new URLSearchParams(window.location.search);
+  const catUrl = sinTildes((params.get("cat") || params.get("categoria") || "").trim());
   const qRaw = qOverride !== null ? qOverride : (params.get("q") || "");
   const qLimpia = sinTildes(qRaw.trim());
 
@@ -1191,6 +1204,8 @@ function aplicarFiltrosEnCatalogo(qOverride = null) {
   }
 
   const filtrados = PRODUCTOS.filter(prod => {
+    const cumpleCat = !catUrl || catUrl === "todas" || sinTildes(prod.categoria) === catUrl;
+    if (!cumpleCat) return false;
     if (!qLimpia) return true;
     const texto = sinTildes(`${prod.nombre} ${prod.descripcion || ""} ${nombreCat(prod.categoria)}`);
     return texto.includes(qLimpia);
